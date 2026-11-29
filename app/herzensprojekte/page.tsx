@@ -1,6 +1,11 @@
 import React from 'react';
 import Link from 'next/link';
 
+export const metadata = {
+  title: 'Ehrenamtliche Herzensprojekte – Kostenlose Mutmach-Lieder',
+  description:
+    'Kostenlose persönliche Mutmach- und Erinnerungslieder für schwerkranke Kinder, Hospize und Menschen mit Demenz – ermöglicht durch das Robin-Hood-Prinzip.',
+}
 export default function HerzensprojektePage() {
   return (
     <main className="min-h-screen pt-12 pb-16">

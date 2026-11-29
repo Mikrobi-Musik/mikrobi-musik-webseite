@@ -3,6 +3,11 @@ import Link from 'next/link';
 import { ArrowRight, QrCode } from 'lucide-react';
 import { ZoomableImage } from '@/components/ui/zoomable-image';
 
+export const metadata = {
+  title: 'Maßgeschneiderte Auftragssongs – Hörproben & Ideen (ab 49 €)',
+  description:
+    'Hör rein in echte Auftragssongs für Hochzeit, 50. Geburtstag und Liebeserklärungen. Individuelle Kompositionen ab 49 € Festpreis inkl. 3 Korrekturschleifen.',
+}
 export default function AuftragssongsPage() {
   return (
     <main className="min-h-screen pt-12 pb-16">

@@ -3,6 +3,11 @@ import Link from 'next/link';
 import { CheckCircle2, ArrowRight, Sparkles, Clock, Music, HeartHandshake, QrCode } from 'lucide-react';
 import { ZoomableImage } from '@/components/ui/zoomable-image';
 
+export const metadata = {
+  title: 'Ablauf & Preise – Persönlicher Song (49 €) & Schieferplatte',
+  description:
+    'Transparente Preise ohne Risiko: Dein individueller Auftragssong für 49 € Festpreis (50/50-Zahlung, 3 Korrekturschleifen) – optional mit lasergravierter QR-Code-Schieferplatte (+ 14,90 €).',
+}
 export default function PreisePage() {
   return (
     <main className="min-h-screen pt-12 pb-20">

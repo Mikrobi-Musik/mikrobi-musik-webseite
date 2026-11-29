@@ -1,7 +1,5 @@
-
 import type { Metadata, Viewport } from 'next'
 import { Outfit } from 'next/font/google'
-import Script from 'next/script'
 import './globals.css'
 
 const outfit = Outfit({
@@ -12,12 +10,15 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.mikrobi-musik.de'),
+  alternates: {
+    canonical: './',
+  },
   title: {
     default: 'Mikrobi-Musik | Personalisierte Auftragssongs & Herzensprojekte',
     template: '%s | Mikrobi-Musik',
   },
   description:
-    'Individuelle Wunschlieder für private Anlässe ab 49 € Festpreis. Jedes Lied finanziert ehrenamtliche Musikprojekte für Hospize und schwerkranke Kinder.',
+    'Individuelle Wunschlieder für Hochzeit, Geburtstag & besondere Momente ab 49 € Festpreis – optional mit lasergravierter QR-Code-Schieferplatte. Finanziert ehrenamtliche Mutmach-Songs.',
   keywords: [
     'Lied schreiben lassen',
     'Personalisierter Song Geschenk',
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
     'Individuelles Lied Geburtstag',
     'Eigenen Song komponieren lassen',
     'Song verschenken',
+    'Schieferplatte mit QR-Code Song',
     'Persönliches Lied Geschenkidee',
     'Musikkomposition Auftrag',
     'Mikrobi-Musik',
@@ -32,39 +34,37 @@ export const metadata: Metadata = {
     'Mirko Neumann',
   ],
   icons: {
-    icon: [
-      {
-        url: '/icon.png',
-        type: 'image/png',
-      },
-    ],
-    apple: [
-      {
-        url: '/icon.png',
-        type: 'image/png',
-      },
-    ],
+    icon: [{ url: '/icon.png', type: 'image/png' }],
+    apple: [{ url: '/icon.png', type: 'image/png' }],
   },
   openGraph: {
-    title: 'Mikrobi-Musik | Dein persönlicher Song',
+    title: 'Mikrobi-Musik | Dein persönlicher Song mit Herz',
     description:
-      'Maßgeschneiderte Lieder mit Herz – das Zwei-Säulen-Modell für Auftragssongs und ehrenamtliche Trostmusik.',
+      'Maßgeschneiderte Lieder für besondere Anlässe (ab 49 €) und kostenlose Mutmach-Musik für Kinderkliniken & Hospize nach dem Robin-Hood-Prinzip.',
     url: 'https://www.mikrobi-musik.de',
     siteName: 'Mikrobi-Musik',
     locale: 'de_DE',
     type: 'website',
+    images: [
+      {
+        url: '/images/mikrobi-logo.png',
+        width: 1200,
+        height: 1200,
+        alt: 'Mikrobi-Musik – Personalisierte Auftragssongs & Herzensprojekte',
+      },
+    ],
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: 'Mikrobi-Musik | Personalisierte Auftragssongs & Herzensprojekte',
     description:
       'Individuelle Wunschlieder ab 49 € Festpreis zur Förderung ehrenamtlicher Herzensprojekte.',
+    images: ['/images/mikrobi-logo.png'],
   },
   robots: {
     index: true,
     follow: true,
   },
-  generator: 'v0.app',
 }
 
 export const viewport: Viewport = {
@@ -74,21 +74,55 @@ export const viewport: Viewport = {
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'MusicGroup',
-  name: 'Mikrobi-Musik',
-  url: 'https://www.mikrobi-musik.de',
-  logo: 'https://www.mikrobi-musik.de/icon.png',
-  image: 'https://www.mikrobi-musik.de/icon.png',
-  description:
-    'Personalisierte Auftragssongs für private Anlässe und ehrenamtliche Herzensprojekte nach dem Robin-Hood-Prinzip.',
-  founder: {
-    '@type': 'Person',
-    name: 'Mirko Neumann',
-  },
-  priceRange: '49 €',
-  sameAs: [
-    'https://www.youtube.com/channel/UCkNhzYx90Fix5KtVyUMd2TQ',
-    'https://open.spotify.com/intl-de/artist/1pOWPwDhzPBUE2hgi7B3AQ',
+  '@graph': [
+    {
+      '@type': 'MusicGroup',
+      '@id': 'https://www.mikrobi-musik.de/#organization',
+      name: 'Mikrobi-Musik',
+      url: 'https://www.mikrobi-musik.de',
+      logo: 'https://www.mikrobi-musik.de/icon.png',
+      image: 'https://www.mikrobi-musik.de/images/mikrobi-logo.png',
+      description:
+        'Personalisierte Auftragssongs für private Anlässe und ehrenamtliche Herzensprojekte nach dem Robin-Hood-Prinzip.',
+      founder: {
+        '@type': 'Person',
+        name: 'Mirko Neumann',
+      },
+      areaServed: 'DE',
+      priceRange: '49 €',
+      sameAs: [
+        'https://www.youtube.com/channel/UCkNhzYx90Fix5KtVyUMd2TQ',
+        'https://open.spotify.com/intl-de/artist/1pOWPwDhzPBUE2hgi7B3AQ',
+      ],
+    },
+    {
+      '@type': 'Service',
+      name: 'Personalisierter Auftragssong',
+      provider: { '@id': 'https://www.mikrobi-musik.de/#organization' },
+      areaServed: 'DE',
+      description:
+        'Individuell getexteter und produzierter Wunschlied-Auftrag inklusive 3 Korrekturschleifen sowie WAV- und MP3-Masterdateien.',
+      offers: {
+        '@type': 'Offer',
+        price: '49.00',
+        priceCurrency: 'EUR',
+        availability: 'https://schema.org/InStock',
+      },
+    },
+    {
+      '@type': 'Product',
+      name: 'Lasergravierte Schieferplatte mit Song-QR-Code',
+      image: 'https://www.mikrobi-musik.de/images/schieferplatte.jpg',
+      description:
+        'Naturschiefer-Platte (100 × 100 mm) mit persönlicher Lasergravur und direktem QR-Code zum Anhören des Songs.',
+      brand: { '@type': 'Brand', name: 'Mikrobi-Musik' },
+      offers: {
+        '@type': 'Offer',
+        price: '14.90',
+        priceCurrency: 'EUR',
+        availability: 'https://schema.org/InStock',
+      },
+    },
   ],
 }
 
@@ -99,16 +133,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="de" className={`${outfit.variable} dark`}>
-      <head>
-        <Script
-          id="schema-org-jsonld"
+      <body className="antialiased font-sans">
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-      </head>
-      <body className="antialiased font-sans">
         {children}
-       
       </body>
     </html>
   )

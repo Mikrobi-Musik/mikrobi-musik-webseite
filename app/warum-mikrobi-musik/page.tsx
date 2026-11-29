@@ -3,8 +3,9 @@ import Link from 'next/link'
 import { ArrowLeft, CheckCircle2, XCircle, ArrowRight, Sparkles, Clock, HeartHandshake, ShieldCheck } from 'lucide-react'
 
 export const metadata = {
-  title: 'Warum Mikrobi-Musik? | Der ehrliche Vergleich',
-  description: 'Warum 5 bis 7 Tage Handwerk statt 2 Minuten KI-Massenware? Der Unterschied zwischen Algorithmus, finanziellem Risiko und echter emotionaler Resonanz.',
+  title: 'Warum Handwerk statt 2-Minuten-KI? Der ehrliche Vergleich',
+  description:
+    'Warum 5 bis 7 Tage sorgfältiges Handwerk statt 2 Minuten KI-Zufallsgenerator? Der Unterschied bei Aussprache, 3 Korrekturschleifen und 50/50-Sicherheit.',
 }
 
 export default function WarumMikrobiMusikPage() {
