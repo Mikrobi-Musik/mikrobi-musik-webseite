@@ -1,4 +1,7 @@
-"use client";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { AUTH_COOKIE_NAME, verifyAdminToken } from "@/lib/auth";
+import AdminClient from "./AdminClient";
 
 import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";

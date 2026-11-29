@@ -1,22 +1,20 @@
-import { S3Client, PutObjectCommand, DeleteObjectCommand } from "@aws-sdk/client-s3";
-import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { AwsClient } from "aws4fetch";
 
-function getR2Client(): S3Client {
-  const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+function getAwsClient(): AwsClient {
+  const accountId = process.env.R2_ACCOUNT_ID || process.env.CLOUDFLARE_ACCOUNT_ID;
   const accessKeyId = process.env.R2_ACCESS_KEY_ID;
   const secretAccessKey = process.env.R2_SECRET_ACCESS_KEY;
 
   if (!accountId || !accessKeyId || !secretAccessKey) {
-    throw new Error("Cloudflare R2 Umgebungsvariablen fehlen.");
+    console.error("🚨 KRITISCHER R2-FEHLER: Zugangsdaten fehlen!");
+    throw new Error("R2 Umgebungsvariablen fehlen.");
   }
 
-  return new S3Client({
+  return new AwsClient({
+    accessKeyId: accessKeyId,
+    secretAccessKey: secretAccessKey,
+    service: "s3",
     region: "auto",
-    endpoint: `https://${accountId}.r2.cloudflarestorage.com`,
-    credentials: {
-      accessKeyId,
-      secretAccessKey,
-    },
   });
 }
 
@@ -28,22 +26,36 @@ export async function createAudioUploadUrl(
   audioKey: string,
   contentType = "audio/mpeg"
 ): Promise<string> {
-  const client = getR2Client();
-  const command = new PutObjectCommand({
-    Bucket: getBucketName(),
-    Key: audioKey,
-    ContentType: contentType,
+  const client = getAwsClient();
+  const accountId = process.env.R2_ACCOUNT_ID || process.env.CLOUDFLARE_ACCOUNT_ID;
+  const bucketName = getBucketName();
+  
+  const url = new URL(`https://${accountId}.r2.cloudflarestorage.com/${bucketName}/${audioKey}`);
+  
+  // signQuery: true generiert die Presigned-URL für den direkten Upload
+  const signedRequest = await client.sign(url.toString(), {
+    method: "PUT",
+    headers: {
+      "Content-Type": contentType,
+    },
+    aws: { signQuery: true }, 
   });
 
-  return getSignedUrl(client, command, { expiresIn: 300 });
+  return signedRequest.url;
 }
 
 export async function deleteAudioObject(audioKey: string): Promise<void> {
-  const client = getR2Client();
-  const command = new DeleteObjectCommand({
-    Bucket: getBucketName(),
-    Key: audioKey,
+  const client = getAwsClient();
+  const accountId = process.env.R2_ACCOUNT_ID || process.env.CLOUDFLARE_ACCOUNT_ID;
+  const bucketName = getBucketName();
+  
+  const url = `https://${accountId}.r2.cloudflarestorage.com/${bucketName}/${audioKey}`;
+  
+  const response = await client.fetch(url, {
+    method: "DELETE"
   });
 
-  await client.send(command);
+  if (!response.ok) {
+    throw new Error(`Fehler beim Löschen: ${response.statusText}`);
+  }
 }
