@@ -2,36 +2,60 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Send, Loader2, CheckCircle2, ShieldCheck, ArrowUpRight, AlertCircle } from "lucide-react"
+import { Send, Loader2, CheckCircle2, ShieldCheck, ArrowUpRight, AlertCircle, QrCode } from "lucide-react"
+import { ZoomableImage } from "@/components/ui/zoomable-image"
+
+interface ContactFormValues {
+  requestType: string // "auftragssong" oder "herzensprojekt"
+  senderName: string
+  senderEmail: string
+  person: string
+  pronunciation: string
+  occasion: string
+  style: string
+  details: string
+  wantsSlateCoaster: boolean
+  shippingAddress: string
+}
+
+const INITIAL_VALUES: ContactFormValues = {
+  requestType: "",
+  senderName: "",
+  senderEmail: "",
+  person: "",
+  pronunciation: "",
+  occasion: "",
+  style: "",
+  details: "",
+  wantsSlateCoaster: false,
+  shippingAddress: "",
+}
 
 export function Contact() {
-  const [values, setValues] = useState({
-    requestType: "", // "auftragssong" oder "herzensprojekt"
-    senderName: "",
-    senderEmail: "",
-    person: "",
-    pronunciation: "",
-    occasion: "",
-    style: "",
-    details: "",
-  })
+  const [values, setValues] = useState<ContactFormValues>(INITIAL_VALUES)
 
   // Speichert, ob der Absendeversuch bereits stattgefunden hat (Validation Trigger)
   const [hasAttemptedSubmit, setHasAttemptedSubmit] = useState(false)
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle")
   const [errorMessage, setErrorMessage] = useState("")
 
-  function update(key: keyof typeof values) {
+  function update(key: Exclude<keyof ContactFormValues, "wantsSlateCoaster">) {
     return (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       setValues((prev) => ({ ...prev, [key]: e.target.value }))
     }
   }
 
   // Prüffunktion für die Pflichtfelder
-  const isFieldInvalid = (key: keyof typeof values) => {
+  const isFieldInvalid = (key: Exclude<keyof ContactFormValues, "wantsSlateCoaster">) => {
     if (!hasAttemptedSubmit) return false
     return !values[key] || values[key].trim() === ""
   }
+
+  const isShippingInvalid =
+    hasAttemptedSubmit &&
+    Boolean(values.requestType) &&
+    values.wantsSlateCoaster &&
+    values.shippingAddress.trim() === ""
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -45,13 +69,20 @@ export function Contact() {
     if (!values.person.trim()) missingFields.push("Name der Hauptperson")
     if (!values.occasion.trim()) missingFields.push("Anlass des Songs")
     if (!values.details.trim()) missingFields.push("Wichtige Details für die Lyrics")
+    if (
+      values.requestType &&
+      values.wantsSlateCoaster &&
+      !values.shippingAddress.trim()
+    ) {
+      missingFields.push("Lieferadresse für die Schieferplatte")
+    }
 
     if (missingFields.length > 0) {
       setStatus("error")
       setErrorMessage(
         `Bitte fülle alle markierten Pflichtfelder aus (${missingFields.length} Angabe${missingFields.length > 1 ? "n fehlen" : " fehlt"}).`
       )
-      
+
       // Sanft zum Formularbeginn scrollen, damit die Fehler sichtbar sind
       const formElement = document.getElementById("kontakt-formular")
       if (formElement) {
@@ -64,8 +95,38 @@ export function Contact() {
     setErrorMessage("")
 
     const isAuftrag = values.requestType === "auftragssong"
-    const typeLabel = isAuftrag ? "[Auftragssong]" : "[Herzensprojekt]"
+    const hasCoaster = Boolean(values.requestType) && values.wantsSlateCoaster
+    const typeLabel = isAuftrag
+      ? hasCoaster
+        ? "[Auftragssong + Schieferplatte]"
+        : "[Auftragssong]"
+      : hasCoaster
+        ? "[Herzensprojekt + Schieferplatte]"
+        : "[Herzensprojekt]"
     const subjectLine = `${typeLabel} Neue Anfrage von ${values.senderName || values.person || "Interessent"}`
+
+    const categoryLine = isAuftrag
+      ? hasCoaster
+        ? "Kategorie: Maßgeschneiderter Auftragssong (49,00 €) + Lasergravierte Schieferplatte (14,90 €) = 63,90 € Gesamt"
+        : "Kategorie: Maßgeschneiderter Auftragssong (49,00 €)"
+      : hasCoaster
+        ? "Kategorie: Ehrenamtliches Herzensprojekt (Song kostenlos) + Optionales Giveaway Schieferplatte (14,90 € inkl. Versand)"
+        : "Kategorie: Ehrenamtliches Herzensprojekt (kostenlos)"
+
+    const coasterBlock = values.requestType
+      ? [
+          "",
+          isAuftrag
+            ? "Schieferplatten-Andenken (100×100 mm Naturschiefer mit QR-Code):"
+            : "Optionales Giveaway – Schieferplatte (100×100 mm Naturschiefer mit QR-Code):",
+          hasCoaster
+            ? "• Gewünscht: JA (+ 14,90 € inkl. Versand)"
+            : isAuftrag
+              ? "• Gewünscht: Nein (nur digitaler Song)"
+              : "• Gewünscht: Nein (nur digitaler Herzenssong)",
+          ...(hasCoaster ? [`• Lieferadresse:\n${values.shippingAddress.trim()}`] : []),
+        ]
+      : []
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -81,7 +142,7 @@ export function Contact() {
           email: values.senderEmail,
           replyto: values.senderEmail,
           message: [
-            `Kategorie: ${isAuftrag ? "Maßgeschneiderter Auftragssong (49 €)" : "Ehrenamtliches Herzensprojekt"}`,
+            categoryLine,
             "",
             "Kontaktdaten des Anfragenden:",
             `• Name des Absenders: ${values.senderName || "-"}`,
@@ -95,6 +156,7 @@ export function Contact() {
             "",
             "• Wichtige Details für die Lyrics:",
             `${values.details || "-"}`,
+            ...coasterBlock,
           ].join("\n"),
         }),
       })
@@ -104,16 +166,7 @@ export function Contact() {
       if (result.success) {
         setStatus("success")
         setHasAttemptedSubmit(false)
-        setValues({
-          requestType: "",
-          senderName: "",
-          senderEmail: "",
-          person: "",
-          pronunciation: "",
-          occasion: "",
-          style: "",
-          details: "",
-        })
+        setValues(INITIAL_VALUES)
       } else {
         setStatus("error")
         setErrorMessage(result.message || "Etwas ist schiefgelaufen.")
@@ -194,7 +247,12 @@ export function Contact() {
                     name="requestType"
                     value="auftragssong"
                     checked={values.requestType === "auftragssong"}
-                    onChange={(e) => setValues((prev) => ({ ...prev, requestType: e.target.value }))}
+                    onChange={(e) =>
+                      setValues((prev) => ({
+                        ...prev,
+                        requestType: e.target.value,
+                      }))
+                    }
                     className="accent-gold"
                   />
                   <span className="text-sm font-medium">Maßgeschneiderter Auftragssong</span>
@@ -212,7 +270,12 @@ export function Contact() {
                     name="requestType"
                     value="herzensprojekt"
                     checked={values.requestType === "herzensprojekt"}
-                    onChange={(e) => setValues((prev) => ({ ...prev, requestType: e.target.value }))}
+                    onChange={(e) =>
+                      setValues((prev) => ({
+                        ...prev,
+                        requestType: e.target.value,
+                      }))
+                    }
                     className="accent-gold"
                   />
                   <span className="text-sm font-medium">Ehrenamtliches Herzensprojekt</span>
@@ -231,7 +294,7 @@ export function Contact() {
                   <div className="text-xs text-foreground/90 leading-tight">
                     <span className="font-semibold text-gold block sm:inline">Transparenter Festpreis: 49 €</span>
                     <span className="sm:ml-1 text-muted-foreground">
-                      Erfahre alles über Ablauf, Anzahlung & deine Zufriedenheit.
+                      Erfahre alles über Ablauf, Anzahlung &amp; deine Zufriedenheit.
                     </span>
                   </div>
                   <Link
@@ -239,7 +302,7 @@ export function Contact() {
                     target="_blank"
                     className="inline-flex items-center gap-1 text-xs font-semibold text-gold hover:underline whitespace-nowrap"
                   >
-                    Ablauf & Preise ansehen
+                    Ablauf &amp; Preise ansehen
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
@@ -253,7 +316,11 @@ export function Contact() {
                       Herzenssache mit Verantwortung:
                     </span>
                     <span className="text-muted-foreground">
-                      Kostenlose Songs sind ausschließlich für Menschen in schweren Lebenskrisen, meist mit Klinikaufenthalt reserviert (schwer kranke Kinder, Jugendliche, Erwachsene, Hospizbegleitung, Demenzstationen, Alten- und Pflegeeinrichtungen). Für Geburtstage, Hochzeiten oder private Feiern wähle bitte den regulären Auftragssong (49 €) – denn nur so können wir diese ehrenamtlichen Projekte dauerhaft ermöglichen.
+                      Kostenlose Songs sind ausschließlich für Menschen in schweren Lebenskrisen, meist mit
+                      Klinikaufenthalt reserviert (schwer kranke Kinder, Jugendliche, Erwachsene, Hospizbegleitung,
+                      Demenzstationen, Alten- und Pflegeeinrichtungen). Für Geburtstage, Hochzeiten oder private
+                      Feiern wähle bitte den regulären Auftragssong (49 €) – denn nur so können wir diese
+                      ehrenamtlichen Projekte dauerhaft ermöglichen.
                     </span>
                   </div>
                   <Link
@@ -376,7 +443,11 @@ export function Contact() {
               htmlFor="details"
               hint="Hobbys, Lieblingstiere, wichtige Wegbegleiter, Anekdoten …"
               required
-              error={isFieldInvalid("details") ? "Bitte teile mir einige Details oder Stichpunkte für den Songtext mit." : undefined}
+              error={
+                isFieldInvalid("details")
+                  ? "Bitte teile mir einige Details oder Stichpunkte für den Songtext mit."
+                  : undefined
+              }
             >
               <textarea
                 id="details"
@@ -389,11 +460,109 @@ export function Contact() {
               />
             </Field>
 
+            {/* Optionales Upgrade / Giveaway: Lasergravierte Schieferplatte */}
+            {Boolean(values.requestType) && (
+              <div
+                className={`rounded-2xl border p-4 sm:p-5 transition-all ${
+                  values.wantsSlateCoaster
+                    ? "border-gold bg-gold/10 shadow-[0_0_25px_rgba(209,164,61,0.12)]"
+                    : "border-border/80 bg-secondary/25 hover:border-gold/40"
+                }`}
+              >
+                <div className="flex flex-col sm:flex-row gap-4 items-start">
+                  <ZoomableImage
+                    src="/images/schieferplatte.jpg"
+                    alt="Lasergravierte Naturschiefer-Platte mit QR-Code"
+                    caption="Echte Naturschiefer-Platte (100 × 100 mm) mit persönlicher Lasergravur & Song-QR-Code"
+                    sizes="112px"
+                    className="w-24 sm:w-28 shrink-0 aspect-[3/4] rounded-xl border border-gold/30"
+                  />
+
+                  <div className="flex-1">
+                    <label className="flex items-start gap-3 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={values.wantsSlateCoaster}
+                        onChange={(e) =>
+                          setValues((prev) => ({
+                            ...prev,
+                            wantsSlateCoaster: e.target.checked,
+                          }))
+                        }
+                        className="mt-1 h-4 w-4 accent-gold cursor-pointer"
+                      />
+                      <div>
+                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gold mb-1">
+                          <QrCode className="h-3.5 w-3.5" />
+                          {values.requestType === "auftragssong"
+                            ? "Optionales Geschenk-Andenken"
+                            : "Optionales Giveaway"}
+                        </span>
+                        <span className="block text-sm sm:text-base font-semibold text-foreground">
+                          {values.requestType === "auftragssong"
+                            ? "Lasergravierte Schieferplatte mit Song-QR-Code (+ 14,90 € inkl. Versand)"
+                            : "Lasergravierte Schieferplatte mit Song-QR-Code (14,90 € inkl. Versand)"}
+                        </span>
+                      </div>
+                    </label>
+
+                    {values.requestType === "auftragssong" ? (
+                      <p className="mt-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                        Echte Naturschiefer-Platte (100 &times; 100&nbsp;mm) mit graviertem Songtitel, Namen und
+                        persönlichem QR-Code – einfach scannen und sofort anhören.{" "}
+                        <strong className="text-foreground font-medium">
+                          (Gesamtpreis inkl. Song: 63,90&nbsp;€)
+                        </strong>
+                      </p>
+                    ) : (
+                      <p className="mt-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                        Der Herzenssong bleibt selbstverständlich 100&nbsp;% kostenlos. Optional kannst du die
+                        lasergravierte Naturschiefer-Platte (100 &times; 100&nbsp;mm) mit Songtitel, Namen und
+                        direktem QR-Code als bleibendes Erinnerungsstück dazubuchen.{" "}
+                        <strong className="text-foreground font-medium">
+                          (Gesamtpreis: 14,90&nbsp;€ inkl. Versand)
+                        </strong>
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {/* Aufklappbares Adressfeld sobald angehakt */}
+                {values.wantsSlateCoaster && (
+                  <div className="mt-4 pt-4 border-t border-gold/25">
+                    <Field
+                      label="Lieferadresse für die Schieferplatte"
+                      htmlFor="shippingAddress"
+                      hint="Name, Straße & Hausnummer, PLZ und Ort (Versand innerhalb Deutschlands inklusive)"
+                      required
+                      error={
+                        isShippingInvalid
+                          ? "Bitte gib eine Lieferadresse für den Versand der Schieferplatte an."
+                          : undefined
+                      }
+                    >
+                      <textarea
+                        id="shippingAddress"
+                        name="shippingAddress"
+                        rows={2}
+                        value={values.shippingAddress}
+                        onChange={update("shippingAddress")}
+                        placeholder="z. B. Max Mustermann, Musterstraße 12, 72581 Dettingen an der Erms"
+                        className={`${getInputClass(isShippingInvalid)} resize-none`}
+                      />
+                    </Field>
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* Datenschutz-Hinweis */}
             <div className="flex items-start gap-3 p-4 rounded-xl border border-gold/20 bg-gold/5 text-xs text-muted-foreground">
               <ShieldCheck className="h-5 w-5 text-gold shrink-0 mt-0.5" />
               <p>
-                <strong className="text-foreground">Streng vertraulich:</strong> Alle hier eingegebenen personenbezogenen Daten, Namen und persönlichen Details werden absolut vertraulich behandelt, streng datenschutzkonform verarbeitet und dienen ausschließlich der Erstellung deines persönlichen Songs.
+                <strong className="text-foreground">Streng vertraulich:</strong> Alle hier eingegebenen
+                personenbezogenen Daten, Namen und persönlichen Details werden absolut vertraulich behandelt, streng
+                datenschutzkonform verarbeitet und dienen ausschließlich der Erstellung deines persönlichen Songs.
               </p>
             </div>
 
@@ -410,7 +579,11 @@ export function Contact() {
               ) : (
                 <>
                   <Send className="h-4 w-4" strokeWidth={2} />
-                  Senden
+                  {values.requestType === "auftragssong" && values.wantsSlateCoaster
+                    ? "Song + Schieferplatte anfragen (63,90 €)"
+                    : values.requestType === "herzensprojekt" && values.wantsSlateCoaster
+                      ? "Herzensprojekt + Schieferplatte anfragen (14,90 €)"
+                      : "Senden"}
                 </>
               )}
             </button>
