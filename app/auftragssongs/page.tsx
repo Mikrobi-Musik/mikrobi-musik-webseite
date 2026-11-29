@@ -1,5 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
+import { ArrowRight, QrCode } from 'lucide-react';
+import { ZoomableImage } from '@/components/ui/zoomable-image';
 
 export default function AuftragssongsPage() {
   return (
@@ -63,16 +65,16 @@ export default function AuftragssongsPage() {
               </div>
               <ul className="grid md:grid-cols-2 gap-x-12 gap-y-6 text-base text-muted-foreground">
                 <li className="flex flex-col">
-                  <strong className="text-foreground mb-1 text-lg font-medium">Anlass & Personen</strong> 
-                  <span className="leading-relaxed">Hochzeit von Maik & Sarah (nach 10 Jahren Beziehung). Das erste gemeinsame Kind ist unterwegs.</span>
+                  <strong className="text-foreground mb-1 text-lg font-medium">Anlass &amp; Personen</strong> 
+                  <span className="leading-relaxed">Hochzeit von Maik &amp; Sarah (nach 10 Jahren Beziehung). Das erste gemeinsame Kind ist unterwegs.</span>
                 </li>
                 <li className="flex flex-col">
                   <strong className="text-foreground mb-1 text-lg font-medium">Dynamik</strong> 
                   <span className="leading-relaxed">Haben schon viele Höhen und Tiefen durchgemacht, geben sich gegenseitig viel Freiraum und gleichzeitig extrem viel Halt.</span>
                 </li>
                 <li className="flex flex-col">
-                  <strong className="text-foreground mb-1 text-lg font-medium">Stimmung & Genre</strong> 
-                  <span className="leading-relaxed">Epische Pop-Ballade (ähnlich wie "You Raise Me Up"), sehr emotional und romantisch.</span>
+                  <strong className="text-foreground mb-1 text-lg font-medium">Stimmung &amp; Genre</strong> 
+                  <span className="leading-relaxed">Epische Pop-Ballade (ähnlich wie &quot;You Raise Me Up&quot;), sehr emotional und romantisch.</span>
                 </li>
                 <li className="flex flex-col">
                   <strong className="text-foreground mb-1 text-lg font-medium">Besonderheiten</strong> 
@@ -107,7 +109,7 @@ export default function AuftragssongsPage() {
               </div>
               <ul className="grid md:grid-cols-2 gap-x-12 gap-y-6 text-base text-muted-foreground">
                 <li className="flex flex-col">
-                  <strong className="text-foreground mb-1 text-lg font-medium">Anlass & Personen</strong> 
+                  <strong className="text-foreground mb-1 text-lg font-medium">Anlass &amp; Personen</strong> 
                   <span className="leading-relaxed">50. Geburtstag von Frank. Lokführer, verheiratet (Gisela), zwei Teenager-Töchter.</span>
                 </li>
                 <li className="flex flex-col">
@@ -115,7 +117,7 @@ export default function AuftragssongsPage() {
                   <span className="leading-relaxed">Liebt große Portionen Fleisch, hat einen kleinen Bauchansatz, guckt ab und zu jungen Frauen hinterher (die darüber nur schmunzeln).</span>
                 </li>
                 <li className="flex flex-col">
-                  <strong className="text-foreground mb-1 text-lg font-medium">Stimmung & Genre</strong> 
+                  <strong className="text-foreground mb-1 text-lg font-medium">Stimmung &amp; Genre</strong> 
                   <span className="leading-relaxed">Lustige Parodie, Partysong.</span>
                 </li>
                 <li className="flex flex-col">
@@ -156,11 +158,11 @@ export default function AuftragssongsPage() {
                 </li>
                 <li className="flex flex-col">
                   <strong className="text-foreground mb-1 text-lg font-medium">Inhalt</strong> 
-                  <span className="leading-relaxed">Eine tiefgründige Geschichte mit echten Höhen und Tiefen. Das Paar hatte schon die "Koffer gepackt", hat sich aber für die Liebe entschieden und den Sturm gemeinsam überstanden.</span>
+                  <span className="leading-relaxed">Eine tiefgründige Geschichte mit echten Höhen und Tiefen. Das Paar hatte schon die &quot;Koffer gepackt&quot;, hat sich aber für die Liebe entschieden und den Sturm gemeinsam überstanden.</span>
                 </li>
                 <li className="flex flex-col">
-                  <strong className="text-foreground mb-1 text-lg font-medium">Stimmung & Genre</strong> 
-                  <span className="leading-relaxed">Akustische Pop-Ballade (Vibe wie Johannes Oerding oder ein emotionaler "Rosamunde Pilcher"-Film). Sehr organisch und nahbar.</span>
+                  <strong className="text-foreground mb-1 text-lg font-medium">Stimmung &amp; Genre</strong> 
+                  <span className="leading-relaxed">Akustische Pop-Ballade (Vibe wie Johannes Oerding oder ein emotionaler &quot;Rosamunde Pilcher&quot;-Film). Sehr organisch und nahbar.</span>
                 </li>
                 <li className="flex flex-col">
                   <strong className="text-foreground mb-1 text-lg font-medium">Besonderheiten</strong> 
@@ -200,11 +202,11 @@ export default function AuftragssongsPage() {
                 </li>
                 <li className="flex flex-col">
                   <strong className="text-foreground mb-1 text-lg font-medium">Inhalt</strong> 
-                  <span className="leading-relaxed">Schmerzhafte Verarbeitung eines heftigen Vertrauensbruchs ("Ich hab dich geliebt und du hast mich betrogen"). Aus anfänglicher Trauer wird eiskalte Wut und neues Selbstbewusstsein.</span>
+                  <span className="leading-relaxed">Schmerzhafte Verarbeitung eines heftigen Vertrauensbruchs (&quot;Ich hab dich geliebt und du hast mich betrogen&quot;). Aus anfänglicher Trauer wird eiskalte Wut und neues Selbstbewusstsein.</span>
                 </li>
                 <li className="flex flex-col">
-                  <strong className="text-foreground mb-1 text-lg font-medium">Stimmung & Genre</strong> 
-                  <span className="leading-relaxed">Moderner Melodic Pop-Rap / R&B-Trap (Vibe wie Jazeek mit 2000er R&B-Nostalgie).</span>
+                  <strong className="text-foreground mb-1 text-lg font-medium">Stimmung &amp; Genre</strong> 
+                  <span className="leading-relaxed">Moderner Melodic Pop-Rap / R&amp;B-Trap (Vibe wie Jazeek mit 2000er R&amp;B-Nostalgie).</span>
                 </li>
                 <li className="flex flex-col">
                   <strong className="text-foreground mb-1 text-lg font-medium">Besonderheiten</strong> 
@@ -213,9 +215,53 @@ export default function AuftragssongsPage() {
               </ul>
             </div>
           </div>
-          {/* Beim letzten Song lassen wir den Pfeil weg, da hier das Ende erreicht ist */}
         </div>
         {/* --- ENDE CARD 4 --- */}
+
+        {/* --- Preis- & Schieferplatten-Abschluss --- */}
+        <div className="glass rounded-3xl border border-gold/40 p-6 sm:p-8 md:p-10 bg-gradient-to-br from-gold/10 via-background/40 to-background/20">
+          <div className="flex flex-col md:flex-row gap-8 items-center">
+            <ZoomableImage
+              src="/images/schieferplatte.jpg"
+              alt="Lasergravierte Naturschiefer-Platte mit QR-Code zum Song"
+              caption="Echte Naturschiefer-Platte (100 × 100 mm) mit persönlicher Lasergravur & Song-QR-Code"
+              sizes="180px"
+              className="w-40 sm:w-44 shrink-0 aspect-[3/4] rounded-2xl border border-gold/40 shadow-lg"
+            />
+
+            <div className="flex-1 text-center md:text-left">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold mb-3">
+                <QrCode className="h-3.5 w-3.5" />
+                Transparente Preise &amp; Andenken
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-3">
+                Dein eigener Song ab 49&nbsp;€ – optional mit Schieferplatte
+              </h2>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+                Du bekommst deinen maßgeschneiderten Song inklusive 3 Korrekturschleifen und Master-Audio (WAV &amp; MP3)
+                zum transparenten Festpreis von <strong className="text-foreground">49&nbsp;€</strong>. Auf Wunsch
+                graviere ich dir zusätzlich eine echte Naturschiefer-Platte (100 &times; 100&nbsp;mm) mit deinem
+                persönlichen Song-QR-Code für <strong className="text-gold">+ 14,90&nbsp;€ inkl. Versand</strong> (Kombi-Paket: 63,90&nbsp;€).
+              </p>
+
+              <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3">
+                <Link
+                  href="/#kontakt"
+                  className="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-gradient-to-b from-gold-soft via-gold to-copper px-7 py-3 text-sm font-semibold text-primary-foreground hover:brightness-110 transition-all shadow-[0_0_25px_rgba(209,164,61,0.3)]"
+                >
+                  Jetzt Song anfragen
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+                <Link
+                  href="/preise"
+                  className="w-full sm:w-auto inline-flex items-center justify-center rounded-full border border-gold/40 bg-background/60 px-6 py-3 text-sm font-medium text-foreground hover:border-gold hover:bg-gold/10 transition-all"
+                >
+                  Ablauf &amp; Details ansehen
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
 
       </section>
     </main>

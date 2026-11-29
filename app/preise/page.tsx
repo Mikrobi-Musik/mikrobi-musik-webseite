@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
-import { CheckCircle2, ArrowRight, ShieldCheck, Sparkles, Clock, Music, HeartHandshake } from 'lucide-react';
+import { CheckCircle2, ArrowRight, Sparkles, Clock, Music, HeartHandshake, QrCode } from 'lucide-react';
+import { ZoomableImage } from '@/components/ui/zoomable-image';
 
 export default function PreisePage() {
   return (
@@ -21,9 +22,9 @@ export default function PreisePage() {
 
       {/* --- Header-Sektion --- */}
       <section className="px-6 max-w-5xl mx-auto text-center mb-16 flex flex-col items-center">
-        <p className="mb-4 text-xs uppercase tracking-[0.2em] text-gold">Transparent & Fair</p>
+        <p className="mb-4 text-xs uppercase tracking-[0.2em] text-gold">Transparent &amp; Fair</p>
         <h1 className="text-4xl md:text-5xl font-light tracking-wide text-foreground mb-6">
-          Ablauf & <span className="text-gold-gradient font-semibold">Preise</span>
+          Ablauf &amp; <span className="text-gold-gradient font-semibold">Preise</span>
         </h1>
         <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
           Kein anonymer Checkout-Warenkorb, sondern persönliche Maßarbeit. 
@@ -48,7 +49,7 @@ export default function PreisePage() {
                 <span className="text-sm text-muted-foreground">Festpreis pro Song</span>
               </div>
               <p className="text-muted-foreground leading-relaxed text-sm mb-6">
-                Ein vollständig maßgeschneidertes Unikat für deinen ganz besonderen Moment – von Herzen getextet, 
+                Ein vollständig maßgeschneidertes Unikat für deinen ganz besonderen Moment, von Herzen getextet, 
                 komponiert und in Studioqualität produziert.
               </p>
               
@@ -69,15 +70,15 @@ export default function PreisePage() {
               <ul className="space-y-3 text-sm text-muted-foreground">
                 <li className="flex items-start gap-3">
                   <CheckCircle2 className="h-4 w-4 text-gold shrink-0 mt-0.5" />
-                  <span><strong>Individuelles Song-Konzept</strong> basierend auf deiner Geschichte & Stichworten</span>
+                  <span><strong>Individuelles Song-Konzept</strong> basierend auf deiner Geschichte &amp; Stichworten</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle2 className="h-4 w-4 text-gold shrink-0 mt-0.5" />
-                  <span><strong>Komplette Lyrics</strong> (Strophen, eingängiger Refrain & Bridge)</span>
+                  <span><strong>Komplette Lyrics</strong> (Strophen, eingängiger Refrain &amp; Bridge)</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle2 className="h-4 w-4 text-gold shrink-0 mt-0.5" />
-                  <span><strong>Wunsch-Genre & Stimmung</strong> (Pop, Ballade, Schlager, Rap, Akustik uvm.)</span>
+                  <span><strong>Wunsch-Genre &amp; Stimmung</strong> (Pop, Ballade, Schlager, Rap, Akustik uvm.)</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle2 className="h-4 w-4 text-gold shrink-0 mt-0.5" />
@@ -85,9 +86,73 @@ export default function PreisePage() {
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle2 className="h-4 w-4 text-gold shrink-0 mt-0.5" />
-                  <span><strong>Finale Master-Dateien</strong> in voller Studioqualität (WAV & MP3) zum Download</span>
+                  <span><strong>Finale Master-Dateien</strong> in voller Studioqualität (WAV &amp; MP3) zum Download</span>
                 </li>
               </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* --- Optionales Upgrade: Lasergravierte Schieferplatte --- */}
+        <section className="glass rounded-3xl border border-gold/35 p-6 sm:p-8 md:p-10 bg-gradient-to-br from-gold/10 via-background/40 to-background/20">
+          <div className="flex flex-col md:flex-row gap-8 items-center">
+            <ZoomableImage
+              src="/images/schieferplatte.jpg"
+              alt="Lasergravierte Naturschiefer-Platte mit QR-Code zum Song"
+              caption="Echte Naturschiefer-Platte (100 × 100 mm) mit persönlicher Lasergravur & Song-QR-Code"
+              sizes="(max-width: 768px) 220px, 240px"
+              className="w-48 sm:w-56 shrink-0 aspect-[3/4] rounded-2xl border border-gold/40 shadow-[0_0_30px_rgba(209,164,61,0.2)]"
+            />
+
+            <div className="flex-1 text-center md:text-left">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/15 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-gold mb-3">
+                <QrCode className="h-3.5 w-3.5" />
+                Optionales Geschenk-Andenken
+              </div>
+
+              <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-3">
+                Lasergravierte Schieferplatte mit Song-QR-Code
+              </h2>
+
+              <div className="flex flex-wrap items-baseline justify-center md:justify-start gap-x-3 gap-y-1 mb-4">
+                <span className="text-3xl font-extrabold text-gold-gradient">+ 14,90 €</span>
+                <span className="text-sm text-muted-foreground">
+                  inkl. Versand innerhalb Deutschlands &bull; <strong className="text-foreground">Kombi-Preis inkl. Song: 63,90 €</strong>
+                </span>
+              </div>
+
+              <p className="text-sm text-muted-foreground leading-relaxed mb-5">
+                Mach dein Lied greifbar. Ich graviere deine individuelle Widmung, den Songtitel, den Namen und einen
+                direkten QR-Code auf eine <strong className="text-foreground font-medium">echte Naturschiefer-Platte (100 &times; 100&nbsp;mm)</strong> mit
+                rustikaler Bruchkante. Einfach mit dem Smartphone scannen und der Song spielt sofort los, ganz ohne App.
+              </p>
+
+              <ul className="grid sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-muted-foreground mb-6 text-left">
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-gold shrink-0" />
+                  <span>100 &times; 100&nbsp;mm Naturschiefer</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-gold shrink-0" />
+                  <span>Wischfeste Präzisions-Lasergravur</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-gold shrink-0" />
+                  <span>Direkter QR-Code zu deinem Song</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-gold shrink-0" />
+                  <span>Einfach im Song-Profil dazubuchbar</span>
+                </li>
+              </ul>
+
+              <Link
+                href="/#kontakt"
+                className="inline-flex items-center justify-center rounded-xl border border-gold/50 bg-gold/10 px-6 py-3 text-sm font-semibold text-gold transition-all hover:bg-gold hover:text-background hover:shadow-[0_0_20px_rgba(197,160,89,0.4)]"
+              >
+                Song mit Schieferplatte anfragen
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
             </div>
           </div>
         </section>
@@ -115,23 +180,23 @@ export default function PreisePage() {
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-border/40 text-[11px] text-gold font-medium">
-                100 % kostenlos & unverbindlich
+                100 % kostenlos &amp; unverbindlich
               </div>
             </div>
 
             {/* Schritt 2 */}
-<div className="glass rounded-2xl border border-border p-6 flex flex-col justify-between">
-  <div>
-    <span className="text-xs font-bold text-gold/60 uppercase tracking-widest">Schritt 02</span>
-    <h3 className="text-lg font-semibold text-foreground mt-2 mb-3">Projektstart & Anzahlung</h3>
-    <p className="text-xs text-muted-foreground leading-relaxed">
-      Wenn alles für dich passt, erhältst du deine Anzahlungsrechnung über 50 % (24,50 €). Bezahle ganz flexibel per PayPal Express oder bequem via GiroCode per Banküberweisung – danach startet sofort die Produktion.
-    </p>
-  </div>
-  <div className="mt-6 pt-4 border-t border-border/40 text-[11px] text-muted-foreground flex items-center gap-1">
-    <Clock className="h-3 w-3 text-gold" /> Bearbeitungszeit ca. 3–5 Tage
-  </div>
-</div>
+            <div className="glass rounded-2xl border border-border p-6 flex flex-col justify-between">
+              <div>
+                <span className="text-xs font-bold text-gold/60 uppercase tracking-widest">Schritt 02</span>
+                <h3 className="text-lg font-semibold text-foreground mt-2 mb-3">Projektstart &amp; Anzahlung</h3>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  Wenn alles für dich passt, erhältst du deine Anzahlungsrechnung über 50 % (24,50 € bzw. 31,95 € inkl. Schieferplatte). Bezahle flexibel per PayPal Express oder via GiroCode per Überweisung.
+                </p>
+              </div>
+              <div className="mt-6 pt-4 border-t border-border/40 text-[11px] text-muted-foreground flex items-center gap-1">
+                <Clock className="h-3 w-3 text-gold" /> Bearbeitungszeit ca. 3–5 Tage
+              </div>
+            </div>
 
             {/* Schritt 3 */}
             <div className="glass rounded-2xl border border-border p-6 flex flex-col justify-between">
@@ -151,13 +216,13 @@ export default function PreisePage() {
             <div className="glass rounded-2xl border border-border p-6 flex flex-col justify-between">
               <div>
                 <span className="text-xs font-bold text-gold/60 uppercase tracking-widest">Schritt 04</span>
-                <h3 className="text-lg font-semibold text-foreground mt-2 mb-3">Restzahlung & Master</h3>
+                <h3 className="text-lg font-semibold text-foreground mt-2 mb-3">Restzahlung &amp; Master</h3>
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  Erst wenn du begeistert bist, begleichst du die restlichen 50 % (24,50 €). Direkt danach erhältst du die unberührten Studio-Dateien zum Download.
+                  Erst wenn du begeistert bist, begleichst du die restlichen 50 %. Direkt danach erhältst du deine Studio-Dateien (WAV &amp; MP3) und falls gebucht, deine gravierte Schieferplatte per Post.
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-border/40 text-[11px] text-gold font-medium flex items-center gap-1">
-                <Music className="h-3 w-3" /> WAV & MP3 Master-Audio
+                <Music className="h-3 w-3" /> WAV &amp; MP3 Master-Audio
               </div>
             </div>
 
@@ -172,10 +237,10 @@ export default function PreisePage() {
             </div>
             <div>
               <h3 className="text-lg font-semibold text-foreground mb-2">
-                Persönlich & transparent: Zahlung auf Rechnung
+                Persönlich &amp; transparent: Zahlung auf Rechnung
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed mb-3">
-                Ein Auftragssong ist ein individuelles Herzensprojekt, das im direkten Dialog miteinander entsteht – ganz ohne unpersönliche Abo-Fallen oder anonyme Massen-Checkouts. Du zahlst fair in zwei Schritten (50/50) und wählst einfach deinen bevorzugten Weg: sekundenschnell per <strong>PayPal Express</strong> oder per <strong>Banküberweisung via GiroCode</strong>.
+                Ein Auftragssong ist ein individuelles Herzensprojekt, das im direkten Dialog miteinander entsteht, ganz ohne unpersönliche Abo-Fallen oder anonyme Massen-Checkouts. Du zahlst fair in zwei Schritten (50/50) und wählst einfach deinen bevorzugten Weg: sekundenschnell per <strong>PayPal Express</strong> oder per <strong>Banküberweisung via GiroCode</strong>.
               </p>
               <p className="text-sm text-gold/90 leading-relaxed font-medium">
                 So behältst du jederzeit die volle Kontrolle und jeder Cent fließt direkt in hochwertige Produktion sowie in die Finanzierung der ehrenamtlichen Herzensprojekte für Kinderkliniken und Hospize.
