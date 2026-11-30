@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Upload,
@@ -15,6 +16,7 @@ import {
   Sliders,
   Eye,
   Sparkles,
+  FileText,
 } from "lucide-react";
 import type { SongRecord } from "@/lib/d1";
 import {
@@ -371,13 +373,23 @@ export default function AdminDashboardPage() {
             </div>
           </div>
 
-          <button
-            onClick={handleLogout}
-            className="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-2 text-xs font-medium text-zinc-300 transition hover:border-zinc-500 hover:text-white"
-          >
-            <LogOut className="h-4 w-4" />
-            Abmelden
-          </button>
+          <div className="flex items-center gap-2.5">
+            <Link
+              href="/admin/rechnung"
+              className="inline-flex items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-xs font-semibold text-amber-300 transition hover:bg-amber-500/20 hover:text-amber-200"
+            >
+              <FileText className="h-4 w-4" />
+              Rechnung erstellen
+            </Link>
+
+            <button
+              onClick={handleLogout}
+              className="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-2 text-xs font-medium text-zinc-300 transition hover:border-zinc-500 hover:text-white"
+            >
+              <LogOut className="h-4 w-4" />
+              Abmelden
+            </button>
+          </div>
         </header>
 
         {/* SEKTION 1: LIVE WYSIWYG SCHIEFER-STUDIO */}
