@@ -35,6 +35,18 @@ export default function SongAudioPlayer({
   const [isMuted, setIsMuted] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
 
+  function syncDuration(audio: HTMLAudioElement | null) {
+    if (!audio) return;
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+      setDuration(audio.duration);
+    }
+  }
+
+  // Prüft direkt beim Laden, ob die Dauer bereits im Browser-Cache vorliegt
+  useEffect(() => {
+    syncDuration(audioRef.current);
+  }, [audioUrl]);
+
   // Pausiert diesen Player automatisch, sobald ein anderer Player auf der Seite gestartet wird
   useEffect(() => {
     function handleOtherPlayerStart(event: Event) {
@@ -53,6 +65,8 @@ export default function SongAudioPlayer({
     const audio = audioRef.current;
     if (!audio) return;
 
+    syncDuration(audio);
+
     if (isPlaying) {
       audio.pause();
       setIsPlaying(false);
@@ -60,19 +74,27 @@ export default function SongAudioPlayer({
       window.dispatchEvent(new CustomEvent(AUDIO_PLAY_EVENT, { detail: playerId }));
       audio
         .play()
-        .then(() => setIsPlaying(true))
+        .then(() => {
+          syncDuration(audio);
+          setIsPlaying(true);
+        })
         .catch(() => setIsPlaying(false));
     }
   }
 
   function handleSeek(e: React.MouseEvent<HTMLDivElement>) {
     const audio = audioRef.current;
-    if (!audio || !duration) return;
+    if (!audio) return;
+
+    const totalDuration =
+      Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : duration;
+    if (!totalDuration) return;
 
     const rect = e.currentTarget.getBoundingClientRect();
     const clickRatio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    audio.currentTime = clickRatio * duration;
+    audio.currentTime = clickRatio * totalDuration;
     setCurrentTime(audio.currentTime);
+    setDuration(totalDuration);
   }
 
   function toggleMute() {
@@ -111,7 +133,7 @@ export default function SongAudioPlayer({
     }
   };
 
-  const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
+  const progressPercent = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
 
   return (
     <div className="rounded-2xl border border-amber-500/20 bg-zinc-950/90 p-5 sm:p-6 shadow-inner space-y-4">
@@ -119,8 +141,12 @@ export default function SongAudioPlayer({
         ref={audioRef}
         src={audioUrl}
         preload="metadata"
-        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
-        onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+        onLoadedMetadata={(e) => syncDuration(e.currentTarget)}
+        onDurationChange={(e) => syncDuration(e.currentTarget)}
+        onTimeUpdate={(e) => {
+          syncDuration(e.currentTarget);
+          setCurrentTime(e.currentTarget.currentTime);
+        }}
         onPause={() => setIsPlaying(false)}
         onPlay={() => setIsPlaying(true)}
         onEnded={() => setIsPlaying(false)}
