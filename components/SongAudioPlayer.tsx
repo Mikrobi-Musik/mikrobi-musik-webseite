@@ -1,12 +1,17 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Play, Pause, Download, Volume2, VolumeX, Loader2 } from "lucide-react";
 
 interface SongAudioPlayerProps {
   audioUrl: string;
-  downloadFilename: string;
+  downloadFilename?: string;
+  showDownload?: boolean;
+  idleText?: string;
+  playingText?: string;
 }
+
+const AUDIO_PLAY_EVENT = "mikrobi-audio-play";
 
 function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
@@ -17,14 +22,32 @@ function formatTime(seconds: number): string {
 
 export default function SongAudioPlayer({
   audioUrl,
-  downloadFilename,
+  downloadFilename = "mikrobi-musik-song.mp3",
+  showDownload = true,
+  idleText = "Tippe auf Play, um deinen Song zu hören",
+  playingText = "Läuft gerade für dich...",
 }: SongAudioPlayerProps) {
+  const playerId = useId();
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [isMuted, setIsMuted] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
+
+  // Pausiert diesen Player automatisch, sobald ein anderer Player auf der Seite gestartet wird
+  useEffect(() => {
+    function handleOtherPlayerStart(event: Event) {
+      const customEvent = event as CustomEvent<string>;
+      if (customEvent.detail !== playerId && audioRef.current && !audioRef.current.paused) {
+        audioRef.current.pause();
+        setIsPlaying(false);
+      }
+    }
+
+    window.addEventListener(AUDIO_PLAY_EVENT, handleOtherPlayerStart);
+    return () => window.removeEventListener(AUDIO_PLAY_EVENT, handleOtherPlayerStart);
+  }, [playerId]);
 
   function togglePlay() {
     const audio = audioRef.current;
@@ -34,7 +57,11 @@ export default function SongAudioPlayer({
       audio.pause();
       setIsPlaying(false);
     } else {
-      audio.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+      window.dispatchEvent(new CustomEvent(AUDIO_PLAY_EVENT, { detail: playerId }));
+      audio
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
     }
   }
 
@@ -58,32 +85,27 @@ export default function SongAudioPlayer({
   const handleDownload = async (e: React.MouseEvent) => {
     e.preventDefault();
     if (isDownloading) return;
-    
+
     setIsDownloading(true);
-    
+
     try {
-      // Lädt die Datei unsichtbar in den Zwischenspeicher, um CORS-Restriktionen für Downloads zu umgehen
       const response = await fetch(audioUrl);
       if (!response.ok) throw new Error("Download fehlgeschlagen");
-      
+
       const blob = await response.blob();
-      
-      // Erstellt einen lokalen Link, der das download-Attribut zwingend ausführt
       const blobUrl = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = blobUrl;
-      link.download = downloadFilename; 
-      
+      link.download = downloadFilename;
+
       document.body.appendChild(link);
       link.click();
-      
-      // Aufräumen
+
       document.body.removeChild(link);
       window.URL.revokeObjectURL(blobUrl);
     } catch (error) {
       console.error("Download-Trick fehlgeschlagen, öffne Fallback:", error);
-      // Notfall-Fallback, falls der Browser den Fetch blockiert
-      window.open(audioUrl, '_blank');
+      window.open(audioUrl, "_blank");
     } finally {
       setIsDownloading(false);
     }
@@ -92,13 +114,15 @@ export default function SongAudioPlayer({
   const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
 
   return (
-    <div className="rounded-2xl border border-amber-500/20 bg-zinc-950/90 p-5 sm:p-6 shadow-inner space-y-5">
+    <div className="rounded-2xl border border-amber-500/20 bg-zinc-950/90 p-5 sm:p-6 shadow-inner space-y-4">
       <audio
         ref={audioRef}
         src={audioUrl}
         preload="metadata"
         onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
         onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+        onPause={() => setIsPlaying(false)}
+        onPlay={() => setIsPlaying(true)}
         onEnded={() => setIsPlaying(false)}
       />
 
@@ -152,24 +176,27 @@ export default function SongAudioPlayer({
         </button>
       </div>
 
-      {/* Download-Zeile */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800/80 pt-4">
-        <span className="text-xs text-zinc-500">
-          {isPlaying ? "Läuft gerade für dich..." : "Tippe auf Play, um deinen Song zu hören"}
+      {/* Status- & optionale Download-Zeile */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800/80 pt-3.5">
+        <span className="text-xs text-zinc-400">
+          {isPlaying ? playingText : idleText}
         </span>
 
-        <button
-          onClick={handleDownload}
-          disabled={isDownloading}
-          className="inline-flex items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2 text-xs font-medium text-amber-300 transition hover:bg-amber-500/20 hover:text-amber-200 disabled:opacity-60 disabled:cursor-not-allowed"
-        >
-          {isDownloading ? (
-            <Loader2 className="h-3.5 w-3.5 animate-spin" />
-          ) : (
-            <Download className="h-3.5 w-3.5" />
-          )}
-          {isDownloading ? "Wird geladen..." : "MP3 speichern"}
-        </button>
+        {showDownload && (
+          <button
+            type="button"
+            onClick={handleDownload}
+            disabled={isDownloading}
+            className="inline-flex items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2 text-xs font-medium text-amber-300 transition hover:bg-amber-500/20 hover:text-amber-200 disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            {isDownloading ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : (
+              <Download className="h-3.5 w-3.5" />
+            )}
+            {isDownloading ? "Wird geladen..." : "MP3 speichern"}
+          </button>
+        )}
       </div>
     </div>
   );

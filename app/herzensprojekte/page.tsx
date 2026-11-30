@@ -1,11 +1,15 @@
 import React from 'react';
 import Link from 'next/link';
+import SongAudioPlayer from '@/components/SongAudioPlayer';
 
 export const metadata = {
   title: 'Ehrenamtliche Herzensprojekte – Kostenlose Mutmach-Lieder',
   description:
     'Kostenlose persönliche Mutmach- und Erinnerungslieder für schwerkranke Kinder, Hospize und Menschen mit Demenz – ermöglicht durch das Robin-Hood-Prinzip.',
-}
+};
+
+const AUDIO_BASE_URL = process.env.NEXT_PUBLIC_AUDIO_BASE_URL || 'https://audio.mikrobi-musik.de';
+
 export default function HerzensprojektePage() {
   return (
     <main className="min-h-screen pt-12 pb-16">
@@ -22,6 +26,7 @@ export default function HerzensprojektePage() {
           Zurück zur Startseite
         </Link>
       </div>
+
       {/* Header-Sektion der Unterseite */}
       <section className="px-6 max-w-5xl mx-auto text-center mb-20 flex flex-col items-center">
         <h1 className="text-4xl md:text-5xl font-light tracking-wide text-foreground mb-6">
@@ -55,9 +60,12 @@ export default function HerzensprojektePage() {
               <h3 className="text-2xl font-semibold mb-4 text-foreground text-center">
                 Musikalisches Lebensportrait
               </h3>
-              <div className="rounded-xl overflow-hidden shadow-[0_0_20px_rgba(0,0,0,0.3)] border border-border/50">
-                <iframe width="100%" height="166" scrolling="no" frameBorder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2412394644%3Fsecret_token%3Ds-JeZ6U9Ir9pU&color=%23d1a43d&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false" />
-              </div>
+              <SongAudioPlayer
+                audioUrl={`${AUDIO_BASE_URL}/demos/lebensportrait-demenz.mp3`}
+                showDownload={false}
+                idleText="Hörprobe abspielen • Orchestraler Schlager-Sound"
+                playingText="Hörprobe läuft • Musikalisches Lebensportrait"
+              />
             </div>
             <div className="w-full flex flex-col bg-background/30 rounded-xl p-5 border border-border/30">
               <div className="inline-flex items-center mb-4 justify-center w-full">
@@ -67,15 +75,15 @@ export default function HerzensprojektePage() {
               </div>
               <ul className="grid md:grid-cols-2 gap-x-12 gap-y-6 text-base text-muted-foreground">
                 <li className="flex flex-col">
-                  <strong className="text-foreground mb-1 text-lg font-medium">Familie & Stationen</strong> 
-                  <span className="leading-relaxed">Renate, geboren in Jena. Große Liebe Reinhart (unvergesslicher Paris-Urlaub) und zwei Kinder (Michaela & Frank).</span>
+                  <strong className="text-foreground mb-1 text-lg font-medium">Familie &amp; Stationen</strong> 
+                  <span className="leading-relaxed">Renate, geboren in Jena. Große Liebe Reinhart (unvergesslicher Paris-Urlaub) und zwei Kinder (Michaela &amp; Frank).</span>
                 </li>
                 <li className="flex flex-col">
-                  <strong className="text-foreground mb-1 text-lg font-medium">Beruf & Hobbys</strong> 
+                  <strong className="text-foreground mb-1 text-lg font-medium">Beruf &amp; Hobbys</strong> 
                   <span className="leading-relaxed">War mit Herzblut Krankenschwester in einer Kinderklinik. Liebte die Berge und das Wandern in den Alpen.</span>
                 </li>
                 <li className="flex flex-col">
-                  <strong className="text-foreground mb-1 text-lg font-medium">Stimmung & Genre</strong> 
+                  <strong className="text-foreground mb-1 text-lg font-medium">Stimmung &amp; Genre</strong> 
                   <span className="leading-relaxed">Klassischer, großer orchestraler Schlager-Sound der 60er Jahre (im Stil von Regina Thoss). Alte Musik bringt sie sofort zum Strahlen.</span>
                 </li>
                 <li className="flex flex-col">
@@ -85,11 +93,10 @@ export default function HerzensprojektePage() {
               </ul>
             </div>
           </div>
-          <a href="#song-2" className="mt-8 text-muted-foreground hover:text-gold transition-colors animate-pulse">
+          <a href="#song-2" className="mt-8 text-muted-foreground hover:text-gold transition-colors animate-pulse" aria-label="Nächster Song">
             <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6"/></svg>
           </a>
         </div>
-        {/* --- ENDE CARD 1 --- */}
 
         {/* --- CARD 2: MÄDCHEN 9 JAHRE --- */}
         <div id="song-2" className="flex flex-col items-center scroll-mt-24">
@@ -98,9 +105,12 @@ export default function HerzensprojektePage() {
               <h3 className="text-2xl font-semibold mb-4 text-foreground text-center">
                 Fröhlicher Mutmach-Song
               </h3>
-              <div className="rounded-xl overflow-hidden shadow-[0_0_20px_rgba(0,0,0,0.3)] border border-border/50">
-                <iframe width="100%" height="166" scrolling="no" frameBorder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2412394662%3Fsecret_token%3Ds-g0joQFqKrwb&color=%23d1a43d&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false" />
-              </div>
+              <SongAudioPlayer
+                audioUrl={`${AUDIO_BASE_URL}/demos/mutmach-song-lea.mp3`}
+                showDownload={false}
+                idleText="Hörprobe abspielen • Moderner Kinder-Pop"
+                playingText="Hörprobe läuft • Fröhlicher Mutmach-Song"
+              />
             </div>
             <div className="w-full flex flex-col bg-background/30 rounded-xl p-5 border border-border/30">
               <div className="inline-flex items-center mb-4 justify-center w-full">
@@ -114,12 +124,12 @@ export default function HerzensprojektePage() {
                   <span className="leading-relaxed">Lea (9 Jahre), Mama Sandra, Papa Joachim, Schwester Sahra, Hund Balu und unzertrennlich mit bester Freundin Hanna.</span>
                 </li>
                 <li className="flex flex-col">
-                  <strong className="text-foreground mb-1 text-lg font-medium">Hobbys & Träume</strong> 
-                  <span className="leading-relaxed">Liebt Fahrradfahren, Modenschauen mit Hanna, Lesen sowie Pommes & Schokolade. Träumt davon, eine echte Superheldin zu sein.</span>
+                  <strong className="text-foreground mb-1 text-lg font-medium">Hobbys &amp; Träume</strong> 
+                  <span className="leading-relaxed">Liebt Fahrradfahren, Modenschauen mit Hanna, Lesen sowie Pommes &amp; Schokolade. Träumt davon, eine echte Superheldin zu sein.</span>
                 </li>
                 <li className="flex flex-col">
-                  <strong className="text-foreground mb-1 text-lg font-medium">Stimmung & Genre</strong> 
-                  <span className="leading-relaxed">Moderner, gut gelaunter Kinder-Pop (im Stil der "Giraffenaffen").</span>
+                  <strong className="text-foreground mb-1 text-lg font-medium">Stimmung &amp; Genre</strong> 
+                  <span className="leading-relaxed">Moderner, gut gelaunter Kinder-Pop (im Stil der &quot;Giraffenaffen&quot;).</span>
                 </li>
                 <li className="flex flex-col">
                   <strong className="text-foreground mb-1 text-lg font-medium">Besonderheiten</strong> 
@@ -128,11 +138,10 @@ export default function HerzensprojektePage() {
               </ul>
             </div>
           </div>
-          <a href="#song-3" className="mt-8 text-muted-foreground hover:text-gold transition-colors animate-pulse">
+          <a href="#song-3" className="mt-8 text-muted-foreground hover:text-gold transition-colors animate-pulse" aria-label="Nächster Song">
             <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6"/></svg>
           </a>
         </div>
-        {/* --- ENDE CARD 2 --- */}
 
         {/* --- CARD 3: JUNGE 14 JAHRE --- */}
         <div id="song-3" className="flex flex-col items-center scroll-mt-24">
@@ -141,9 +150,12 @@ export default function HerzensprojektePage() {
               <h3 className="text-2xl font-semibold mb-4 text-foreground text-center">
                 Motivierende Gaming-Hymne
               </h3>
-              <div className="rounded-xl overflow-hidden shadow-[0_0_20px_rgba(0,0,0,0.3)] border border-border/50">
-                <iframe width="100%" height="166" scrolling="no" frameBorder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2412394647%3Fsecret_token%3Ds-cLVxRFXt9DY&color=%23d1a43d&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false" />
-              </div>
+              <SongAudioPlayer
+                audioUrl={`${AUDIO_BASE_URL}/demos/gaming-hymne-lukas.mp3`}
+                showDownload={false}
+                idleText="Hörprobe abspielen • Moderner EDM / Slap House"
+                playingText="Hörprobe läuft • Motivierende Gaming-Hymne"
+              />
             </div>
             <div className="w-full flex flex-col bg-background/30 rounded-xl p-5 border border-border/30">
               <div className="inline-flex items-center mb-4 justify-center w-full">
@@ -157,25 +169,24 @@ export default function HerzensprojektePage() {
                   <span className="leading-relaxed">Lukas (14 Jahre). Familie: Mama Katja, Papa Tomas, und der kleine Bruder Felix, der total zu ihm aufschaut.</span>
                 </li>
                 <li className="flex flex-col">
-                  <strong className="text-foreground mb-1 text-lg font-medium">Hobbys & Talente</strong> 
+                  <strong className="text-foreground mb-1 text-lg font-medium">Hobbys &amp; Talente</strong> 
                   <span className="leading-relaxed">Riesiger Gaming-Fan, Keyboarder/Pianist, Skateboarder. Liebt scharfe Chili-Chips beim Zocken.</span>
                 </li>
                 <li className="flex flex-col">
-                  <strong className="text-foreground mb-1 text-lg font-medium">Stimmung & Genre</strong> 
+                  <strong className="text-foreground mb-1 text-lg font-medium">Stimmung &amp; Genre</strong> 
                   <span className="leading-relaxed">Moderner EDM / Slap House mit starkem Bass. Sehr cool, voller positiver Energie und nach vorne gehend.</span>
                 </li>
                 <li className="flex flex-col">
                   <strong className="text-foreground mb-1 text-lg font-medium">Besonderheiten</strong> 
-                  <span className="leading-relaxed">Soll wie eine Hymne für einen Helden ("Player Number One") klingen und ihm zeigen, dass er jedes Level in seinem Leben meistern kann.</span>
+                  <span className="leading-relaxed">Soll wie eine Hymne für einen Helden (&quot;Player Number One&quot;) klingen und ihm zeigen, dass er jedes Level in seinem Leben meistern kann.</span>
                 </li>
               </ul>
             </div>
           </div>
-          <a href="#song-4" className="mt-8 text-muted-foreground hover:text-gold transition-colors animate-pulse">
+          <a href="#song-4" className="mt-8 text-muted-foreground hover:text-gold transition-colors animate-pulse" aria-label="Nächster Song">
             <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6"/></svg>
           </a>
         </div>
-        {/* --- ENDE CARD 3 --- */}
 
         {/* --- CARD 4: MÄDCHEN 21 JAHRE --- */}
         <div id="song-4" className="flex flex-col items-center scroll-mt-24">
@@ -184,9 +195,12 @@ export default function HerzensprojektePage() {
               <h3 className="text-2xl font-semibold mb-4 text-foreground text-center">
                 Indie-Pop Roadtrip
               </h3>
-              <div className="rounded-xl overflow-hidden shadow-[0_0_20px_rgba(0,0,0,0.3)] border border-border/50">
-                <iframe width="100%" height="166" scrolling="no" frameBorder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2412394665%3Fsecret_token%3Ds-NdWLYp1dMpM&color=%23d1a43d&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false" />
-              </div>
+              <SongAudioPlayer
+                audioUrl={`${AUDIO_BASE_URL}/demos/indie-pop-roadtrip-sophie.mp3`}
+                showDownload={false}
+                idleText="Hörprobe abspielen • Deutscher Indie-Pop"
+                playingText="Hörprobe läuft • Indie-Pop Roadtrip"
+              />
             </div>
             <div className="w-full flex flex-col bg-background/30 rounded-xl p-5 border border-border/30">
               <div className="inline-flex items-center mb-4 justify-center w-full">
@@ -204,7 +218,7 @@ export default function HerzensprojektePage() {
                   <span className="leading-relaxed">Liebt das Meer, Indie-Musik, Festivals und ihren alten VW-Bulli für gemeinsame Roadtrips.</span>
                 </li>
                 <li className="flex flex-col">
-                  <strong className="text-foreground mb-1 text-lg font-medium">Stimmung & Genre</strong> 
+                  <strong className="text-foreground mb-1 text-lg font-medium">Stimmung &amp; Genre</strong> 
                   <span className="leading-relaxed">Moderner, treibender deutscher Indie-Pop (wie Provinz oder Milky Chance). Positiv, energiegeladen und voller Vorfreude.</span>
                 </li>
                 <li className="flex flex-col">
@@ -214,11 +228,10 @@ export default function HerzensprojektePage() {
               </ul>
             </div>
           </div>
-          <a href="#song-5" className="mt-8 text-muted-foreground hover:text-gold transition-colors animate-pulse">
+          <a href="#song-5" className="mt-8 text-muted-foreground hover:text-gold transition-colors animate-pulse" aria-label="Nächster Song">
             <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6"/></svg>
           </a>
         </div>
-        {/* --- ENDE CARD 4 --- */}
 
         {/* --- CARD 5: HOSPIZ WÜRDEVOLLER ABSCHIED --- */}
         <div id="song-5" className="flex flex-col items-center scroll-mt-24">
@@ -227,9 +240,12 @@ export default function HerzensprojektePage() {
               <h3 className="text-2xl font-semibold mb-4 text-foreground text-center">
                 Musikalischer Lebensrückblick (Abschluss)
               </h3>
-              <div className="rounded-xl overflow-hidden shadow-[0_0_20px_rgba(0,0,0,0.3)] border border-border/50">
-                <iframe width="100%" height="166" scrolling="no" frameBorder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2412394653%3Fsecret_token%3Ds-Y37cEarUc2E&color=%23d1a43d&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false" />
-              </div>
+              <SongAudioPlayer
+                audioUrl={`${AUDIO_BASE_URL}/demos/hospiz-lebensrueckblick.mp3`}
+                showDownload={false}
+                idleText="Hörprobe abspielen • Akustikgitarre & Cello"
+                playingText="Hörprobe läuft • Musikalischer Lebensrückblick"
+              />
             </div>
             <div className="w-full flex flex-col bg-background/30 rounded-xl p-5 border border-border/30">
               <div className="inline-flex items-center mb-4 justify-center w-full">
@@ -239,29 +255,28 @@ export default function HerzensprojektePage() {
               </div>
               <ul className="grid md:grid-cols-2 gap-x-12 gap-y-6 text-base text-muted-foreground">
                 <li className="flex flex-col">
-                  <strong className="text-foreground mb-1 text-lg font-medium">Familie & Charakter</strong> 
+                  <strong className="text-foreground mb-1 text-lg font-medium">Familie &amp; Charakter</strong> 
                   <span className="leading-relaxed">Heinrich. Ein absoluter Macher. Große Liebe Martha, Kinder und Enkel, denen er alles beigebracht hat.</span>
                 </li>
                 <li className="flex flex-col">
-                  <strong className="text-foreground mb-1 text-lg font-medium">Berufung & Hobbys</strong> 
+                  <strong className="text-foreground mb-1 text-lg font-medium">Berufung &amp; Hobbys</strong> 
                   <span className="leading-relaxed">Verbrachte Stunden an seiner alten Hobelbank. Liebte seinen Garten und das Wandern in der Schwäbischen Alb.</span>
                 </li>
                 <li className="flex flex-col">
-                  <strong className="text-foreground mb-1 text-lg font-medium">Stimmung & Genre</strong> 
+                  <strong className="text-foreground mb-1 text-lg font-medium">Stimmung &amp; Genre</strong> 
                   <span className="leading-relaxed">Klassischer Liedermacher-Stil (Akustikgitarre und Cello) mit tiefer, warmer Männerstimme. Sehr würdevoll und friedlich.</span>
                 </li>
                 <li className="flex flex-col">
                   <strong className="text-foreground mb-1 text-lg font-medium">Besonderheiten</strong> 
-                  <span className="leading-relaxed">Soll einen tröstenden Rückblick bilden, der sein Leben als Meisterstück ehrt und zeigt, dass sein "Werk nun vollbracht" ist.</span>
+                  <span className="leading-relaxed">Soll einen tröstenden Rückblick bilden, der sein Leben als Meisterstück ehrt und zeigt, dass sein &quot;Werk nun vollbracht&quot; ist.</span>
                 </li>
               </ul>
             </div>
           </div>
-          <a href="#song-6" className="mt-8 text-muted-foreground hover:text-gold transition-colors animate-pulse">
+          <a href="#song-6" className="mt-8 text-muted-foreground hover:text-gold transition-colors animate-pulse" aria-label="Nächster Song">
             <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6"/></svg>
           </a>
         </div>
-        {/* --- ENDE CARD 5 --- */}
 
         {/* --- CARD 6: HOSPIZ RÜCKBLICK (ZEITLOS) --- */}
         <div id="song-6" className="flex flex-col items-center scroll-mt-24">
@@ -270,9 +285,12 @@ export default function HerzensprojektePage() {
               <h3 className="text-2xl font-semibold mb-4 text-foreground text-center">
                 Musikalisches Vermächtnis (Zeitlos)
               </h3>
-              <div className="rounded-xl overflow-hidden shadow-[0_0_20px_rgba(0,0,0,0.3)] border border-border/50">
-                <iframe width="100%" height="166" scrolling="no" frameBorder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2412394650%3Fsecret_token%3Ds-evQ2JQTBdse&color=%23d1a43d&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false" />
-              </div>
+              <SongAudioPlayer
+                audioUrl={`${AUDIO_BASE_URL}/demos/hospiz-vermaechtnis.mp3`}
+                showDownload={false}
+                idleText="Hörprobe abspielen • Akustikgitarre & Cello"
+                playingText="Hörprobe läuft • Musikalisches Vermächtnis"
+              />
             </div>
             <div className="w-full flex flex-col bg-background/30 rounded-xl p-5 border border-border/30">
               <div className="inline-flex items-center mb-4 justify-center w-full">
@@ -282,15 +300,15 @@ export default function HerzensprojektePage() {
               </div>
               <ul className="grid md:grid-cols-2 gap-x-12 gap-y-6 text-base text-muted-foreground">
                 <li className="flex flex-col">
-                  <strong className="text-foreground mb-1 text-lg font-medium">Familie & Charakter</strong> 
+                  <strong className="text-foreground mb-1 text-lg font-medium">Familie &amp; Charakter</strong> 
                   <span className="leading-relaxed">Heinrich. Ein absoluter Macher. Große Liebe Martha, Kinder und Enkel, denen er alles beigebracht hat.</span>
                 </li>
                 <li className="flex flex-col">
-                  <strong className="text-foreground mb-1 text-lg font-medium">Berufung & Hobbys</strong> 
+                  <strong className="text-foreground mb-1 text-lg font-medium">Berufung &amp; Hobbys</strong> 
                   <span className="leading-relaxed">Verbrachte Stunden an seiner alten Hobelbank. Liebte seinen Garten und das Wandern in der Schwäbischen Alb.</span>
                 </li>
                 <li className="flex flex-col">
-                  <strong className="text-foreground mb-1 text-lg font-medium">Stimmung & Genre</strong> 
+                  <strong className="text-foreground mb-1 text-lg font-medium">Stimmung &amp; Genre</strong> 
                   <span className="leading-relaxed">Klassischer Liedermacher-Stil (Akustikgitarre und Cello) mit tiefer, warmer Männerstimme. Sehr warm, tröstend und zeitlos.</span>
                 </li>
                 <li className="flex flex-col">
@@ -300,9 +318,7 @@ export default function HerzensprojektePage() {
               </ul>
             </div>
           </div>
-          {/* Letzter Song, daher kein Pfeil mehr */}
         </div>
-        {/* --- ENDE CARD 6 --- */}
 
       </section>
     </main>

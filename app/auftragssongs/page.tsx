@@ -2,12 +2,16 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, QrCode } from 'lucide-react';
 import { ZoomableImage } from '@/components/ui/zoomable-image';
+import SongAudioPlayer from '@/components/SongAudioPlayer';
 
 export const metadata = {
   title: 'Maßgeschneiderte Auftragssongs – Hörproben & Ideen (ab 49 €)',
   description:
     'Hör rein in echte Auftragssongs für Hochzeit, 50. Geburtstag und Liebeserklärungen. Individuelle Kompositionen ab 49 € Festpreis inkl. 3 Korrekturschleifen.',
-}
+};
+
+const AUDIO_BASE_URL = process.env.NEXT_PUBLIC_AUDIO_BASE_URL || 'https://audio.mikrobi-musik.de';
+
 export default function AuftragssongsPage() {
   return (
     <main className="min-h-screen pt-12 pb-16">
@@ -58,9 +62,12 @@ export default function AuftragssongsPage() {
               <h3 className="text-2xl font-semibold mb-4 text-foreground text-center">
                 Emotionale Hochzeitsballade
               </h3>
-              <div className="rounded-xl overflow-hidden shadow-[0_0_20px_rgba(0,0,0,0.3)] border border-border/50">
-                <iframe width="100%" height="166" scrolling="no" frameBorder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2412394656%3Fsecret_token%3Ds-OrTgiIvFqGm&color=%23d1a43d&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false" />
-              </div>
+              <SongAudioPlayer
+                audioUrl={`${AUDIO_BASE_URL}/demos/hochzeitsballade.mp3`}
+                showDownload={false}
+                idleText="Hörprobe abspielen • Epische Pop-Ballade"
+                playingText="Hörprobe läuft • Emotionale Hochzeitsballade"
+              />
             </div>
             <div className="w-full flex flex-col bg-background/30 rounded-xl p-5 border border-border/30">
               <div className="inline-flex items-center mb-4 justify-center w-full">
@@ -88,12 +95,10 @@ export default function AuftragssongsPage() {
               </ul>
             </div>
           </div>
-          {/* Pfeil zum nächsten Song */}
           <a href="#song-2" className="mt-8 text-muted-foreground hover:text-gold transition-colors animate-pulse" aria-label="Nächster Song">
             <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6"/></svg>
           </a>
         </div>
-        {/* --- ENDE CARD 1 --- */}
 
         {/* --- CARD 2: 50. GEBURTSTAG --- */}
         <div id="song-2" className="flex flex-col items-center scroll-mt-24">
@@ -102,9 +107,12 @@ export default function AuftragssongsPage() {
               <h3 className="text-2xl font-semibold mb-4 text-foreground text-center">
                 Lustiger Geburtstagssong
               </h3>
-              <div className="rounded-xl overflow-hidden shadow-[0_0_20px_rgba(0,0,0,0.3)] border border-border/50">
-                <iframe width="100%" height="166" scrolling="no" frameBorder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2412388872%3Fsecret_token%3Ds-mYtJ1WQmonu&color=%23d1a43d&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false" />
-              </div>
+              <SongAudioPlayer
+                audioUrl={`${AUDIO_BASE_URL}/demos/geburtstagssong-50.mp3`}
+                showDownload={false}
+                idleText="Hörprobe abspielen • Humorvoller Partysong"
+                playingText="Hörprobe läuft • Lustiger Geburtstagssong"
+              />
             </div>
             <div className="w-full flex flex-col bg-background/30 rounded-xl p-5 border border-border/30">
               <div className="inline-flex items-center mb-4 justify-center w-full">
@@ -132,12 +140,10 @@ export default function AuftragssongsPage() {
               </ul>
             </div>
           </div>
-          {/* Pfeil zum nächsten Song */}
           <a href="#song-3" className="mt-8 text-muted-foreground hover:text-gold transition-colors animate-pulse" aria-label="Nächster Song">
             <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6"/></svg>
           </a>
         </div>
-        {/* --- ENDE CARD 2 --- */}
 
         {/* --- CARD 3: LIEBESGESCHICHTE --- */}
         <div id="song-3" className="flex flex-col items-center scroll-mt-24">
@@ -146,9 +152,12 @@ export default function AuftragssongsPage() {
               <h3 className="text-2xl font-semibold mb-4 text-foreground text-center">
                 Emotionale Singer-Songwriter Liebesgeschichte
               </h3>
-              <div className="rounded-xl overflow-hidden shadow-[0_0_20px_rgba(0,0,0,0.3)] border border-border/50">
-                <iframe width="100%" height="166" scrolling="no" frameBorder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2412394659%3Fsecret_token%3Ds-aPf0VF1RDgW&color=%23d1a43d&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false" />
-              </div>
+              <SongAudioPlayer
+                audioUrl={`${AUDIO_BASE_URL}/demos/liebesgeschichte.mp3`}
+                showDownload={false}
+                idleText="Hörprobe abspielen • Akustische Pop-Ballade"
+                playingText="Hörprobe läuft • Singer-Songwriter Liebesgeschichte"
+              />
             </div>
             <div className="w-full flex flex-col bg-background/30 rounded-xl p-5 border border-border/30">
               <div className="inline-flex items-center mb-4 justify-center w-full">
@@ -176,12 +185,10 @@ export default function AuftragssongsPage() {
               </ul>
             </div>
           </div>
-          {/* Pfeil zum nächsten Song */}
           <a href="#song-4" className="mt-8 text-muted-foreground hover:text-gold transition-colors animate-pulse" aria-label="Nächster Song">
             <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6"/></svg>
           </a>
         </div>
-        {/* --- ENDE CARD 3 --- */}
 
         {/* --- CARD 4: HERZSCHMERZ --- */}
         <div id="song-4" className="flex flex-col items-center scroll-mt-24">
@@ -190,9 +197,12 @@ export default function AuftragssongsPage() {
               <h3 className="text-2xl font-semibold mb-4 text-foreground text-center">
                 Energiegeladener Trennungs-Rap
               </h3>
-              <div className="rounded-xl overflow-hidden shadow-[0_0_20px_rgba(0,0,0,0.3)] border border-border/50">
-                <iframe width="100%" height="166" scrolling="no" frameBorder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2412394641%3Fsecret_token%3Ds-swRkROBrS0m&color=%23d1a43d&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false" />
-              </div>
+              <SongAudioPlayer
+                audioUrl={`${AUDIO_BASE_URL}/demos/trennungs-rap.mp3`}
+                showDownload={false}
+                idleText="Hörprobe abspielen • Melodic Pop-Rap / R&B-Trap"
+                playingText="Hörprobe läuft • Energiegeladener Trennungs-Rap"
+              />
             </div>
             <div className="w-full flex flex-col bg-background/30 rounded-xl p-5 border border-border/30">
               <div className="inline-flex items-center mb-4 justify-center w-full">
@@ -221,7 +231,6 @@ export default function AuftragssongsPage() {
             </div>
           </div>
         </div>
-        {/* --- ENDE CARD 4 --- */}
 
         {/* --- Preis- & Schieferplatten-Abschluss --- */}
         <div className="glass rounded-3xl border border-gold/40 p-6 sm:p-8 md:p-10 bg-gradient-to-br from-gold/10 via-background/40 to-background/20">
