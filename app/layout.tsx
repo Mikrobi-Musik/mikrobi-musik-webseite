@@ -33,6 +33,11 @@ export const metadata: Metadata = {
     'Robin Hood Prinzip Musik',
     'Mirko Neumann',
   ],
+  verification: {
+    other: {
+      'p:domain_verify': '6267a5ef182e30834f1cca82aa9c0543',
+    },
+  },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: '48x48' },
@@ -98,6 +103,7 @@ const jsonLd = {
       sameAs: [
         'https://www.youtube.com/channel/UCkNhzYx90Fix5KtVyUMd2TQ',
         'https://open.spotify.com/intl-de/artist/1pOWPwDhzPBUE2hgi7B3AQ',
+        'https://www.pinterest.com/mikrobimusik',
       ],
     },
     {
